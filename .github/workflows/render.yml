@@ -21,8 +21,10 @@ jobs:
           sudo apt-get install -y blender ffmpeg
       - name: Render animated short
         run: |
+          set -e
           mkdir -p output
           blender -b -t 2 --python blender/scene.py
+          test -s output/elephant_raw.mp4
           ffmpeg -y -i output/elephant_raw.mp4 -c:v libx264 -pix_fmt yuv420p -movflags +faststart output/hindi-cartoon-test.mp4
       - name: Upload video
         uses: actions/upload-artifact@v4
