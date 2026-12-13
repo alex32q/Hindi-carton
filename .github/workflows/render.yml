@@ -24,8 +24,8 @@ jobs:
           set -e
           mkdir -p output
           blender -b -t 2 --python blender/scene.py
-          test -s output/elephant_raw.mp4
-          ffmpeg -y -i output/elephant_raw.mp4 -c:v libx264 -pix_fmt yuv420p -movflags +faststart output/hindi-cartoon-test.mp4
+          test -s output/frames/frame_0001.png
+          ffmpeg -y -framerate 24 -i output/frames/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -movflags +faststart output/hindi-cartoon-test.mp4
       - name: Upload video
         uses: actions/upload-artifact@v4
         with:
