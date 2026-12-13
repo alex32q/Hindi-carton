@@ -14,10 +14,10 @@ scene.render.resolution_percentage = 100
 scene.render.fps = 24
 scene.frame_start = 1
 scene.frame_end = 192
-scene.render.image_settings.file_format = 'FFMPEG'
-scene.render.ffmpeg.format = 'MPEG4'
-scene.render.ffmpeg.codec = 'H264'
-scene.render.filepath = os.path.abspath('output/elephant_raw.mp4')
+scene.render.image_settings.file_format = 'PNG'
+scene.render.image_settings.color_mode = 'RGB'
+os.makedirs('output/frames', exist_ok=True)
+scene.render.filepath = os.path.abspath('output/frames/frame_')
 scene.world.color = (0.12, 0.18, 0.24)
 
 def mat(name, color, rough=0.65):
