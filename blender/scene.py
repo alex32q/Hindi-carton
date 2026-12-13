@@ -6,7 +6,7 @@ bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete(use_global=False)
 
 scene = bpy.context.scene
-scene.render.engine = 'BLENDER_EEVEE_NEXT'
+scene.render.engine = 'BLENDER_EEVEE'
 scene.eevee.taa_render_samples = 16
 scene.render.resolution_x = 720
 scene.render.resolution_y = 1280
