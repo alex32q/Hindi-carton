@@ -1,0 +1,32 @@
+name: Render Hindi 3D Cartoon
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "blender/**"
+      - ".github/workflows/render.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+      - name: Render animated short
+        run: |
+          mkdir -p output
+          blender -b -t 2 --python blender/scene.py
+          ffmpeg -y -i output/elephant_raw.mp4 -c:v libx264 -pix_fmt yuv420p -movflags +faststart output/hindi-cartoon-test.mp4
+      - name: Upload video
+        uses: actions/upload-artifact@v4
+        with:
+          name: hindi-cartoon-short
+          path: output/hindi-cartoon-test.mp4
+          if-no-files-found: error
