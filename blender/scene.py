@@ -93,6 +93,5 @@ light.data.size = 5
 light.rotation_euler = (Vector((0,0,1.2))-light.location).to_track_quat('-Z','Y').to_euler()
 scene.view_settings.view_transform = 'Standard'
 scene.view_settings.look = 'Medium High Contrast'
-scene.render.filepath = os.path.abspath('output/elephant_raw.mp4')
 scene.frame_set(1)
 bpy.ops.render.render(animation=True)
