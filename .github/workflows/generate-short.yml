@@ -1,0 +1,47 @@
+name: Generate Mythological Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      story_title:
+        description: "Story title"
+        required: true
+        default: "Hanuman Ji: Apni Shakti Yaad Aana"
+      video_prompt:
+        description: "Optional custom scene prompt (leave blank for the built-in Hanuman scene)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install generator
+        run: pip install "magic_hour"
+
+      - name: Generate direct text-to-video
+        env:
+          MAGIC_HOUR_API_KEY: ${{ secrets.MAGIC_HOUR_API_KEY }}
+          STORY_TITLE: ${{ inputs.story_title }}
+          VIDEO_PROMPT: ${{ inputs.video_prompt }}
+        run: python generate_video.py
+
+      - name: Upload MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: mythological-short
+          path: output/
+          if-no-files-found: error
+          retention-days: 7
