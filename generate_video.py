@@ -37,9 +37,31 @@ payload = {
 session = requests.Session()
 session.headers.update(HEADERS)
 print(f"Submitting direct text-to-video request using {MODEL}...", flush=True)
-r = session.post(f"{BASE}/v1/videos", json=payload, timeout=(20, 180))
-if not r.ok:
+# Agnes may temporarily reject submissions when its shared video queue is full.
+# Queue-full responses are admission rejections (no video_id/job is created), so
+# retry serially with a bounded exponential backoff rather than failing instantly.
+retry_delays = [30, 60, 120, 240, 300]
+for attempt in range(len(retry_delays) + 1):
+    r = session.post(f"{BASE}/v1/videos", json=payload, timeout=(20, 180))
+    if r.ok:
+        break
+    try:
+        error_data = r.json()
+    except ValueError:
+        error_data = {}
+    error_code = str(error_data.get("code", "")).lower()
+    is_queue_full = r.status_code == 503 and error_code == "video_queue_full"
+    if is_queue_full and attempt < len(retry_delays):
+        wait = retry_delays[attempt]
+        print(
+            f"Agnes queue is full (attempt {attempt + 1}/{len(retry_delays) + 1}); "
+            f"retrying in {wait} seconds...",
+            flush=True
+        )
+        time.sleep(wait)
+        continue
     raise SystemExit(f"Agnes submit failed HTTP {r.status_code}: {r.text[:1500]}")
+
 data = r.json()
 video_id = data.get("video_id") or data.get("id") or data.get("task_id")
 if not video_id and isinstance(data.get("data"), dict):
