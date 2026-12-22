@@ -6,13 +6,13 @@ bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete(use_global=False)
 scene = bpy.context.scene
 scene.render.engine = 'BLENDER_EEVEE'
-scene.eevee.taa_render_samples = 24
+scene.eevee.taa_render_samples = 8
 scene.render.resolution_x = 720
 scene.render.resolution_y = 1280
 scene.render.resolution_percentage = 100
 scene.render.fps = 24
 scene.frame_start = 1
-scene.frame_end = 192
+scene.frame_end = 120
 scene.render.image_settings.file_format = 'PNG'
 os.makedirs('output/frames', exist_ok=True)
 scene.render.filepath = os.path.abspath('output/frames/frame_')
@@ -151,7 +151,7 @@ rim.rotation_euler=(Vector((0,0,1.8))-rim.location).to_track_quat('-Z','Y').to_e
 bpy.ops.object.light_add(type='AREA', location=(0,-4,2.5))
 fill=bpy.context.object; fill.data.energy=500; fill.data.color=(1.0,0.55,0.28); fill.data.size=3
 fill.rotation_euler=(Vector((0,0,1.8))-fill.location).to_track_quat('-Z','Y').to_euler()
-scene.camera.data.dof.use_dof=True
+scene.camera.data.dof.use_dof=False
 scene.camera.data.dof.focus_object=root
 scene.camera.data.dof.aperture_fstop=5.6
 scene.frame_set(1)
