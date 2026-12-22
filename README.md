@@ -1,22 +1,20 @@
 # Hindi-carton — Mythological Shorts
 
-This repository generates a **real text-to-video clip** through the Magic Hour API. It does not use image-to-video, stock footage, or still-image zooms.
+This first test workflow requests **direct text-to-video** from Agnes AI. It does not use image-to-video, stock footage, or still-image zooms.
 
 ## One-time setup
 
-1. Create a free Magic Hour account: https://magichour.ai/
-2. Open the Developer Hub and create an API key.
-3. In this GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**.
-4. Set the secret name to `MAGIC_HOUR_API_KEY` and paste the key as its value.
-5. Open **Actions → Generate Mythological Short → Run workflow**.
+1. Create a free Agnes AI account and generate an API key in its console.
+2. In this repository open **Settings → Secrets and variables → Actions**.
+3. Add a repository secret named exactly `AGNES_API_KEY` and paste the key as its value.
+4. Open **Actions → Generate Mythological Short → Run workflow**.
 
 ## Run
 
-Enter a story title. Leave the prompt blank to use the built-in Hanuman scene, or provide a custom scene prompt. The workflow generates one 10-second vertical 480p text-to-video clip and uploads the MP4 as an Actions artifact.
+The first test creates one short portrait clip using the Agnes `agnes-video-v2.0` model. The resulting MP4 is saved as a GitHub Actions artifact for 7 days.
 
-## Important limits
+## Important
 
-- The API's free tier is credit-limited; it is not unlimited.
-- On the free tier, LTX 2.5 is limited to 480p and up to 10 seconds per request. Check the estimate and your account balance before generation.
-- A GitHub workflow cannot use a Google AI Pro / Flow subscription as an API key.
-- This first version creates a video clip only. It does not automatically publish to YouTube or claim to generate a complete narrated story.
+- Free access, model availability, request limits and quotas are controlled by Agnes and can change. This workflow does not guarantee unlimited generations.
+- This is a direct text-to-video test clip, not yet a complete multi-scene narrated story or automatic YouTube upload.
+- Never put your API key in code, issues, screenshots or chat.
