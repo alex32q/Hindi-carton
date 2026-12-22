@@ -70,7 +70,7 @@ for i in range(7):
     c=uv('Drifting cloud',(-4+i*1.3,3.8,2.0+(i%3)*0.65),(1.0,0.22,0.28),cloudmat)
     c.keyframe_insert(data_path='location',frame=1)
     c.location.x += 1.2
-    c.keyframe_insert(data_path='location',frame=192)
+    c.keyframe_insert(data_path='location',frame=120)
 
 # Character root: the assembled character is animated as one heroic figure.
 bpy.ops.object.empty_add(type='PLAIN_AXES', location=(0,0,0.25))
@@ -126,21 +126,21 @@ for i in range(9):
 # Animate a powerful step, rising mace and lifted arm.
 root.location=(0,0,0.18); root.keyframe_insert(data_path='location',frame=1)
 root.location=(0,0,0.35); root.keyframe_insert(data_path='location',frame=96)
-root.location=(0,0,0.18); root.keyframe_insert(data_path='location',frame=192)
+root.location=(0,0,0.18); root.keyframe_insert(data_path='location',frame=120)
 for idx,leg in enumerate(legs):
-    for f,a in [(1,0),(48,0.32*(-1 if idx==0 else 1)),(96,0),(144,-0.32*(-1 if idx==0 else 1)),(192,0)]:
+    for f,a in [(1,0),(30,0.32*(-1 if idx==0 else 1)),(60,0),(90,-0.32*(-1 if idx==0 else 1)),(120,0)]:
         leg.rotation_euler[1]=a; leg.keyframe_insert(data_path='rotation_euler',frame=f)
 # raise the mace-bearing arm
 arms[1].rotation_euler[0]=0; arms[1].keyframe_insert(data_path='rotation_euler',frame=1)
 arms[1].rotation_euler[0]=-0.75; arms[1].keyframe_insert(data_path='rotation_euler',frame=96)
-arms[1].rotation_euler[0]=-1.05; arms[1].keyframe_insert(data_path='rotation_euler',frame=192)
+arms[1].rotation_euler[0]=-1.05; arms[1].keyframe_insert(data_path='rotation_euler',frame=120)
 # camera cinematic slow push-in
 bpy.ops.object.camera_add(location=(4.4,-10.5,3.6))
 cam=bpy.context.object; cam.data.lens=52
 cam.rotation_euler=(Vector((0,0,1.8))-cam.location).to_track_quat('-Z','Y').to_euler()
 scene.camera=cam
 cam.location=(4.4,-10.5,3.6); cam.keyframe_insert(data_path='location',frame=1)
-cam.location=(3.3,-9.0,3.3); cam.keyframe_insert(data_path='location',frame=192)
+cam.location=(3.3,-9.0,3.3); cam.keyframe_insert(data_path='location',frame=120)
 # warm key light and cool rim
 bpy.ops.object.light_add(type='AREA', location=(-4,-5,7))
 key=bpy.context.object; key.data.energy=1450; key.data.shape='DISK'; key.data.size=5
