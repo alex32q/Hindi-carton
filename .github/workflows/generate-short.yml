@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       story_title:
-        description: "Story title"
+        description: "Story / scene title"
         required: true
         default: "Hanuman Ji: Apni Shakti Yaad Aana"
       video_prompt:
-        description: "Optional custom scene prompt (leave blank for the built-in Hanuman scene)"
+        description: "Optional custom direct text-to-video prompt"
         required: false
         default: ""
 
@@ -18,7 +18,7 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,17 +28,17 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install generator
-        run: pip install "magic_hour"
+      - name: Install dependency
+        run: python -m pip install --upgrade requests
 
-      - name: Generate direct text-to-video
+      - name: Generate direct text-to-video with Agnes
         env:
-          MAGIC_HOUR_API_KEY: ${{ secrets.MAGIC_HOUR_API_KEY }}
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           STORY_TITLE: ${{ inputs.story_title }}
           VIDEO_PROMPT: ${{ inputs.video_prompt }}
         run: python generate_video.py
 
-      - name: Upload MP4
+      - name: Upload generated MP4
         uses: actions/upload-artifact@v4
         with:
           name: mythological-short
