@@ -18,7 +18,7 @@ os.makedirs('output/frames', exist_ok=True)
 scene.render.filepath = os.path.abspath('output/frames/frame_')
 scene.world.color = (0.018, 0.025, 0.07)
 scene.view_settings.view_transform = 'Standard'
-scene.view_settings.look = 'AgX'
+scene.view_settings.look = 'Medium High Contrast'
 
 def mat(name, color, metallic=0.0, rough=0.55, emission=0.0):
     m = bpy.data.materials.new(name)
