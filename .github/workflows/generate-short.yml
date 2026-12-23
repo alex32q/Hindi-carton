@@ -1,16 +1,7 @@
-name: Generate Mythological Short
+name: Generate Mystery Short
 
 on:
   workflow_dispatch:
-    inputs:
-      story_title:
-        description: "Story / scene title"
-        required: true
-        default: "Hanuman Ji: Apni Shakti Yaad Aana"
-      video_prompt:
-        description: "Optional custom direct text-to-video prompt"
-        required: false
-        default: ""
 
 permissions:
   contents: read
@@ -18,30 +9,33 @@ permissions:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Install dependency
-        run: python -m pip install --upgrade requests
+      - name: Install video and Hindi voice tools
+        run: python -m pip install --upgrade requests edge-tts
 
-      - name: Generate direct text-to-video with Agnes
+      - name: Build scene-matched mystery short
         env:
-          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
-          STORY_TITLE: ${{ inputs.story_title }}
-          VIDEO_PROMPT: ${{ inputs.video_prompt }}
-        run: python generate_video.py
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: python mystery_video.py
 
-      - name: Upload generated MP4
+      - name: Upload mystery video
         uses: actions/upload-artifact@v4
         with:
-          name: mythological-short
+          name: mystery-railway-short
           path: output/
           if-no-files-found: error
           retention-days: 7
